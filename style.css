@@ -1,7 +1,45 @@
 .color-table {
     position: fixed;
-    width: 180px;
+    width: 250px;
     height: 100%;
     text-align: center;
     background-color: white;
+}
+
+.color-table h1{
+    padding-top: 20px;
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.color-table button {
+    border-radius: 20px;
+    width: 100px;
+    height:80px;
+    align-items:center;
+    margin: 5px;
+}
+#fire {
+    background-color: red;
+}
+
+#earth {
+    background-color: forestgreen;
+}
+
+#wind{
+    background-color: powderblue;
+}
+
+#ocean {
+    background-color: blue;
+}
+
+#sunset {
+    background-color: lightcoral;
+}
+
+#bananas {
+    background-color: lightgoldenrodyellow;
 }
