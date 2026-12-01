@@ -19,6 +19,9 @@
     height:80px;
     align-items:center;
     margin: 5px;
+    border: solid;
+    border-radius: 4px;
+    border-color: black;
 }
 #fire {
     background-color: red;
