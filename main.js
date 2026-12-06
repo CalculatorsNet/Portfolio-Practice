@@ -30,3 +30,7 @@ themes.forEach((theme) => {
     setTheme(theme.id);
   });
 });
+
+
+//Palette Opener
+const paletteOpener = document.getElementById("color-table-opener");

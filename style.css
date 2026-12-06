@@ -11,9 +11,8 @@ body {
     position: fixed;
     top: 16px;
     right: 16px;
-    /*hide temporarily
+    /*hide temporarily*/
     display:none;
-    */
     width: 250px;
     height: fit-content ;
     padding-bottom: 10px;
@@ -47,9 +46,19 @@ body {
     position: fixed;
     top: 16px;
     right: 16px;
-    height: 50px;
-    width: 50px;
-    background-color: white;
+    height: 70px;
+    width: 140px;
+    background-color: lightskyblue;
+    border-radius: 10px;
+    z-index: 10;
+    font-weight: bold;
+    font-size: 20px;
+    border: black solid;
+    cursor: pointer;
+}
+
+.color-table-opener:hover{
+    background-color: rgb(135, 180, 255);
 }
 #fire {
     background-color: red;
