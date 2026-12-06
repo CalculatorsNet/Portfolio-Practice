@@ -1,3 +1,6 @@
+body {
+    overflow: auto;
+}
 .tab {
     margin-left: 500px;
 }
@@ -6,6 +9,11 @@
 }
 .color-table {
     position: fixed;
+    top: 16px;
+    right: 16px;
+    /*hide temporarily
+    display:none;
+    */
     width: 250px;
     height: fit-content ;
     padding-bottom: 10px;
@@ -14,6 +22,7 @@
     border: black solid;
     border-width: 2px;
     border-radius: 20px;
+    justify-self: right;
 }
 
 .color-table h1{
@@ -32,6 +41,15 @@
     border: solid;
     border-width: 4px;
     border-color: black;
+}
+
+.color-table-opener {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    height: 50px;
+    width: 50px;
+    background-color: white;
 }
 #fire {
     background-color: red;
