@@ -42,7 +42,7 @@ body {
     border-color: black;
 }
 
-.color-table-opener {
+#color-table-opener {
     position: fixed;
     top: 16px;
     right: 16px;

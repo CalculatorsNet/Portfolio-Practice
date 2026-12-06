@@ -34,3 +34,31 @@ themes.forEach((theme) => {
 
 //Palette Opener
 const paletteOpener = document.getElementById("color-table-opener");
+const paletteTable = document.querySelectorAll(".color-table");
+let paletteOpen = false;
+function paletteDisplay(visible) {
+  let style = "block";
+  if (visible) {
+    //When clicked and it was visible before must hide the color table and enlarge opener
+    paletteOpen = false;
+    style = "none";
+    paletteOpener.textContent = "Palette";
+    paletteOpener.style.backgroundColor = "lightskyblue";
+    paletteOpener.style.width = "140px";
+    paletteOpener.style.height = "70px";
+  } else {
+    //If color table was previously hidden then show it again and shrink the opener
+    paletteOpen = true;
+    paletteOpener.textContent = "Hide";
+    paletteOpener.style.backgroundColor = "rgb(200, 50, 80)";
+    paletteOpener.style.width = "50px";
+    paletteOpener.style.height = "40px";
+  }
+  paletteTable.forEach(element => {
+    element.style.display = style;
+  });
+}
+
+paletteOpener.addEventListener("click", (e) => {
+  paletteDisplay(paletteOpen);
+});
