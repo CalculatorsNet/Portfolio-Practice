@@ -79,12 +79,12 @@ li {
   margin-top: 5rem;
 }
 
-#fire {
-    background-color: red;
+#lavender {
+    background-color: rgb(231, 219, 255);
 }
 
 #earth {
-    background-color: forestgreen;
+    background-color: rgb(234, 253, 232);
 }
 
 #wind{

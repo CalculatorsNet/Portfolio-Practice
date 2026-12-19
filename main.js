@@ -1,12 +1,12 @@
 //Buttons
 const oceanButton = document.getElementById("ocean");
-const fireButton = document.getElementById("fire");
+const lavenderButton = document.getElementById("lavender");
 const earthButton = document.getElementById("earth");
 const windButton = document.getElementById("wind");
 const sunsetbutton = document.getElementById("sunset");
 const bananaButton = document.getElementById("bananas");
 //All theme button
-const themes = [oceanButton, fireButton, earthButton, windButton, sunsetbutton, bananaButton];
+const themes = [oceanButton, lavenderButton, earthButton, windButton, sunsetbutton, bananaButton];
 
 function setTheme(theme) {
   const background = document.body;
@@ -14,10 +14,10 @@ function setTheme(theme) {
     background.style.backgroundColor = "rgb(155, 190, 233)";
   } else if (theme === "sunset") {
     background.style.backgroundColor = "rgb(255, 196, 182)";
-  } else if (theme === "fire") {
-    background.style.backgroundColor = "rgb(226, 164, 164)";
+  } else if (theme === "lavender") {
+    background.style.backgroundColor = "rgb(231, 219, 255)";
   } else if (theme === "earth") {
-    background.style.backgroundColor = "rgb(146, 193, 154)";
+    background.style.backgroundColor = "rgb(234, 253, 232)";
   } else if (theme === "wind") {
     background.style.backgroundColor = "rgb(224, 242, 254) ";
   } else if (theme === "bananas") {
@@ -94,3 +94,10 @@ function createCircle(x,y) {
 circle.style.transform = `translate(${x-50}px, ${y-50}px)`;
   document.body.appendChild(circle);
 }
+
+
+//Change the gallery textContent
+let caption1 = document.getElementById("cat-image-1");
+
+//Get x and y of image and add width and height to it to get boundary of image
+// If there is a click in that area then change the caption to match the cat type
