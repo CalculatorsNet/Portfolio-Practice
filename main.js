@@ -68,7 +68,8 @@ paletteOpener.addEventListener("click", (e) => {
 let funButton = document.getElementById("fun");
 
 document.body.addEventListener("click", (e) => {
-  createCircle(e.clientX, e.clientY);
+  //Adds page position as parameter instead of clinetX and clientY which would not account for scrolling
+  createCircle(e.pageX, e.pageY);
 });
 
 function createCircle(x,y) {
@@ -76,7 +77,7 @@ function createCircle(x,y) {
   let r = Math.floor(Math.random() * 256);
   let g = Math.floor(Math.random() * 256);
   let b = Math.floor(Math.random() * 256);
-  circle.style.position = "fixed";
+  circle.style.position = "absolute";
   circle.style.left = "0";
   circle.style.top = "0";
   circle.style.width = "100px";
@@ -85,7 +86,7 @@ function createCircle(x,y) {
   circle.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
   //Prevents blocking clicks
   circle.style.pointerEvents = "none";
-  circle.style.zIndex = 1000;
+  circle.style.zIndex = 5;
   //move to that position with offset of half width and height to center
 circle.style.transform = `translate(${x-50}px, ${y-50}px)`;
   document.body.appendChild(circle);
