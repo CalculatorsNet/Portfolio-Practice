@@ -1,5 +1,6 @@
 body {
     overflow: auto;
+    background: #fcf9f3;
 }
 .tab {
     margin-left: 500px;
@@ -99,5 +100,5 @@ li {
 }
 
 #bananas {
-    background-color: lightgoldenrodyellow;
+    background-color: #fcf9f3;
 }

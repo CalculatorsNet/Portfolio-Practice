@@ -21,7 +21,7 @@ function setTheme(theme) {
   } else if (theme === "wind") {
     background.style.backgroundColor = "rgb(224, 242, 254) ";
   } else if (theme === "bananas") {
-    background.style.backgroundColor = "rgb(245, 252, 215)";
+    background.style.backgroundColor = "#fcf9f3";
   }
 }
 themes.forEach((theme) => {
@@ -68,8 +68,11 @@ paletteOpener.addEventListener("click", (e) => {
 let funButton = document.getElementById("fun");
 
 document.body.addEventListener("click", (e) => {
-  //Adds page position as parameter instead of clinetX and clientY which would not account for scrolling
-  createCircle(e.pageX, e.pageY);
+  //temporarily stop if plaette open
+  if (!paletteOpen) {
+    //Adds page position as parameter instead of clinetX and clientY which would not account for scrolling
+    createCircle(e.pageX, e.pageY);
+  }
 });
 
 function createCircle(x,y) {
@@ -83,10 +86,10 @@ function createCircle(x,y) {
   circle.style.width = "100px";
   circle.style.height = "100px";
   circle.style.borderRadius = "50%";
-  circle.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+  circle.style.backgroundColor = `rgba(${r}, ${g}, ${b}, .5)`;
   //Prevents blocking clicks
   circle.style.pointerEvents = "none";
-  circle.style.zIndex = 5;
+  circle.style.zIndex = -1;
   //move to that position with offset of half width and height to center
 circle.style.transform = `translate(${x-50}px, ${y-50}px)`;
   document.body.appendChild(circle);
