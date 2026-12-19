@@ -68,13 +68,15 @@ paletteOpener.addEventListener("click", (e) => {
 let funButton = document.getElementById("fun");
 
 document.body.addEventListener("click", (e) => {
-  //temporarily stop if plaette open
-  if (!paletteOpen) {
+     //Ok to get just the x and y position of mouse
+  let makePaint = checkArea(e.clientX, e.clientY);
+  if (makePaint) {
     //Adds page position as parameter instead of clinetX and clientY which would not account for scrolling
-    createCircle(e.pageX, e.pageY);
-    //Ok to get just the x and y position of mouse
-    checkPicture(e.clientX, e.clientY);
+         createCircle(e.pageX, e.pageY);
   }
+
+
+
 });
 
 function createCircle(x,y) {
@@ -117,8 +119,8 @@ let caption2 = document.getElementById("cat-image-2");
 let caption3= document.getElementById("cat-image-3");
 let caption4 = document.getElementById("cat-image-4");
 let caption5 = document.getElementById("cat-image-5");
-//Get x and y of image and add width and height to it to get boundary of image
-function checkPicture(x, y) {
+//Get x and y of image and add width and height to it to get boundary of item
+function checkArea(x, y) {
   //Get positions of cat figures
   let fig1Pos = fig1.getBoundingClientRect();
   let fig2Pos = fig2.getBoundingClientRect();
@@ -136,17 +138,32 @@ function checkPicture(x, y) {
   //check if click was in the area of first cat
   // Since getBoundingClientRect gets position at top left corner must add width and height ot get total area and must convert using parseInt to Base 10
   // Change: since inline no need for parseInt can just use left and right
-  for (var i = 0; i < 5; i++) {
-    //If it is in the area then show image and change caption to cat name (test with cow)
-    //       //remove hidden aspect and show again
-    if (x >= figures[i].left && x <= figures[i].right
-      && y >= figures[i].top && y <= figures[i].bottom) {
-      images[i].classList.remove("hidden", "opacity-0");
-      images[i].src = imageSources[i];
-      captions[i].textContent = captionTexts[i];
+    for (var i = 0; i < 5; i++) {
+      //If it is in the area then show image and change caption to cat name (test with cow)
+      //       //remove hidden aspect and show again
+      if (x >= figures[i].left && x <= figures[i].right
+        && y >= figures[i].top && y <= figures[i].bottom) {
+        images[i].classList.remove("hidden", "opacity-0");
+        images[i].src = imageSources[i];
+        captions[i].textContent = captionTexts[i];
+        //Don't create a paint splatter on the image
+        return false;
+      }
     }
-  }
-}
+    //Check if in the area of the palette
+    // paletteTable is a node list so must get the first one since that is the only real paletteTable
+    let paletteTablePos = paletteTable[0].getBoundingClientRect();
+    let paletteOpenerPos = paletteOpener.getBoundingClientRect();
+    if ((x >= paletteTablePos.left && x <= paletteTablePos.right
+      && y >= paletteTablePos.top && y <= paletteTablePos.bottom && paletteTablePos.width > 0 && paletteTablePos.height > 0) || (x >= paletteOpenerPos.left && x <= paletteOpenerPos.right
+        && y >= paletteOpenerPos.top && y <= paletteOpenerPos.bottom && paletteOpenerPos.width >0 && paletteOpenerPos.height > 0)) {
+     //Don't create paint splatter on the paletteTable or the palette opener
+      return false;
+    }
+
+    return true;
+ }
+
 //   if (x >= fig1Pos.left && x <= fig1Pos.right
 //     && y >= fig1Pos.top && y <= fig1Pos.bottom) {
 //       //If it is in the area then show image and change caption to cat name (test with cow)
