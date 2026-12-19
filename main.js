@@ -126,16 +126,34 @@ function checkPicture(x, y) {
   let fig4Pos = fig4.getBoundingClientRect();
   let fig5Pos = fig5.getBoundingClientRect();
 
+  let figures = [fig1Pos, fig2Pos, fig3Pos, fig4Pos, fig5Pos];
+  let images = [cat1, cat2, cat3, cat4, cat5];
+  let imageSources = ["https://imgs.search.brave.com/cJvRDM7VhHiP1VAmi5Z5dlOkd9fl02Bkt4neYTFLlZ4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/c2hvcGlmeS5jb20v/cy9maWxlcy8xLzA1/ODIvODM0OS8xNDc4/L2ZpbGVzL2FuaW1h/bC1jYXQtcGV0LWNv/bmNlcHQtc2VyZW5n/ZXRpLW9uLTYwMG53/LTE5NDk1NDM3NDAu/d2VicD92PTE3ODc2/NDA4NDQ",
+    "https://images.litter-robot.com/media/wysiwyg/bombay-cat11.png", "https://images.litter-robot.com/media/wysiwyg/KURILIAN_BOBTAIL_Femmina_Jasmin.jpeg",
+    "https://images.litter-robot.com/media/wysiwyg/ocicat11.png", "https://images.litter-robot.com/media/wysiwyg/bengal-cat6.png"];
+  let captions = [caption1, caption2, caption3, caption4, caption5];
+  let captionTexts = ["Serengeti", "Bombay", "Kurilian Bobtail", "Ocicat", "Bengal"];
   //check if click was in the area of first cat
   // Since getBoundingClientRect gets position at top left corner must add width and height ot get total area and must convert using parseInt to Base 10
   // Change: since inline no need for parseInt can just use left and right
-  if (x >= fig1Pos.left && x <= fig1Pos.right
-    && y >= fig1Pos.top && y <= fig1Pos.bottom) {
-      //If it is in the area then show image and change caption to cat name (test with cow)
-      //remove hidden aspect and show again
-    cat1.classList.remove("hidden", "opacity-0");
-    cat1.src = "https://imgs.search.brave.com/cJvRDM7VhHiP1VAmi5Z5dlOkd9fl02Bkt4neYTFLlZ4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/c2hvcGlmeS5jb20v/cy9maWxlcy8xLzA1/ODIvODM0OS8xNDc4/L2ZpbGVzL2FuaW1h/bC1jYXQtcGV0LWNv/bmNlcHQtc2VyZW5n/ZXRpLW9uLTYwMG53/LTE5NDk1NDM3NDAu/d2VicD92PTE3ODc2/NDA4NDQ";
-    caption1.textContent = "Serengeti";
+  for (var i = 0; i < 5; i++) {
+    //If it is in the area then show image and change caption to cat name (test with cow)
+    //       //remove hidden aspect and show again
+    if (x >= figures[i].left && x <= figures[i].right
+      && y >= figures[i].top && y <= figures[i].bottom) {
+      images[i].classList.remove("hidden", "opacity-0");
+      images[i].src = imageSources[i];
+      captions[i].textContent = captionTexts[i];
     }
+  }
 }
+//   if (x >= fig1Pos.left && x <= fig1Pos.right
+//     && y >= fig1Pos.top && y <= fig1Pos.bottom) {
+//       //If it is in the area then show image and change caption to cat name (test with cow)
+//       //remove hidden aspect and show again
+//     cat1.classList.remove("hidden", "opacity-0");
+//     cat1.src = "https://imgs.search.brave.com/cJvRDM7VhHiP1VAmi5Z5dlOkd9fl02Bkt4neYTFLlZ4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/c2hvcGlmeS5jb20v/cy9maWxlcy8xLzA1/ODIvODM0OS8xNDc4/L2ZpbGVzL2FuaW1h/bC1jYXQtcGV0LWNv/bmNlcHQtc2VyZW5n/ZXRpLW9uLTYwMG53/LTE5NDk1NDM3NDAu/d2VicD92PTE3ODc2/NDA4NDQ";
+//     caption1.textContent = "Serengeti";
+//     }
+// }
 // If there is a click in that area then change the caption to match the cat type
