@@ -60,6 +60,24 @@ body {
 .color-table-opener:hover{
     background-color: rgb(135, 180, 255);
 }
+
+p {
+    font-size: 20px;
+}
+
+li {
+    font-size: 20px;
+
+}
+
+.site-footer {
+  background-color: #e0f2fe;
+  color: #1e3a8a;
+  padding: 1.5rem;
+  text-align: center;
+  margin-top: 5rem;
+}
+
 #fire {
     background-color: red;
 }

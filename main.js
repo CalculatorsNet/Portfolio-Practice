@@ -46,13 +46,15 @@ function paletteDisplay(visible) {
     paletteOpener.style.backgroundColor = "lightskyblue";
     paletteOpener.style.width = "140px";
     paletteOpener.style.height = "70px";
+    paletteOpener.style.borderRadius = "10px";
   } else {
     //If color table was previously hidden then show it again and shrink the opener
     paletteOpen = true;
     paletteOpener.textContent = "Hide";
     paletteOpener.style.backgroundColor = "rgb(200, 50, 80)";
     paletteOpener.style.width = "50px";
-    paletteOpener.style.height = "40px";
+    paletteOpener.style.height = "35px";
+    paletteOpener.style.borderRadius = "4px";
   }
   paletteTable.forEach(element => {
     element.style.display = style;
@@ -62,3 +64,29 @@ function paletteDisplay(visible) {
 paletteOpener.addEventListener("click", (e) => {
   paletteDisplay(paletteOpen);
 });
+
+let funButton = document.getElementById("fun");
+
+document.body.addEventListener("click", (e) => {
+  createCircle(e.clientX, e.clientY);
+});
+
+function createCircle(x,y) {
+  let circle = document.createElement("div");
+  let r = Math.floor(Math.random() * 256);
+  let g = Math.floor(Math.random() * 256);
+  let b = Math.floor(Math.random() * 256);
+  circle.style.position = "fixed";
+  circle.style.left = "0";
+  circle.style.top = "0";
+  circle.style.width = "100px";
+  circle.style.height = "100px";
+  circle.style.borderRadius = "50%";
+  circle.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+  //Prevents blocking clicks
+  circle.style.pointerEvents = "none";
+  circle.style.zIndex = 1000;
+  //move to that position with offset of half width and height to center
+circle.style.transform = `translate(${x-50}px, ${y-50}px)`;
+  document.body.appendChild(circle);
+}
