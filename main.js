@@ -72,6 +72,8 @@ document.body.addEventListener("click", (e) => {
   if (!paletteOpen) {
     //Adds page position as parameter instead of clinetX and clientY which would not account for scrolling
     createCircle(e.pageX, e.pageY);
+    //Ok to get just the x and y position of mouse
+    checkPicture(e.clientX, e.clientY);
   }
 });
 
@@ -98,7 +100,42 @@ circle.style.transform = `translate(${x-(Math.floor(size/2))}px, ${y-Math.floor(
 
 
 //Change the gallery textContent
-let caption1 = document.getElementById("cat-image-1");
+let cat1 = document.getElementById("cat1");
+let cat2 = document.getElementById("cat2");
+let cat3= document.getElementById("cat3");
+let cat4= document.getElementById("cat4");
+let cat5= document.getElementById("cat5");
 
+let fig1 = document.getElementById("fig1");
+let fig2 = document.getElementById("fig2");
+let fig3= document.getElementById("fig3");
+let fig4= document.getElementById("fig4");
+let fig5= document.getElementById("fig5");
+
+let caption1 = document.getElementById("cat-image-1");
+let caption2 = document.getElementById("cat-image-2");
+let caption3= document.getElementById("cat-image-3");
+let caption4 = document.getElementById("cat-image-4");
+let caption5 = document.getElementById("cat-image-5");
 //Get x and y of image and add width and height to it to get boundary of image
+function checkPicture(x, y) {
+  //Get positions of cat figures
+  let fig1Pos = fig1.getBoundingClientRect();
+  let fig2Pos = fig2.getBoundingClientRect();
+  let fig3Pos = fig3.getBoundingClientRect();
+  let fig4Pos = fig4.getBoundingClientRect();
+  let fig5Pos = fig5.getBoundingClientRect();
+
+  //check if click was in the area of first cat
+  // Since getBoundingClientRect gets position at top left corner must add width and height ot get total area and must convert using parseInt to Base 10
+  // Change: since inline no need for parseInt can just use left and right
+  if (x >= fig1Pos.left && x <= fig1Pos.right
+    && y >= fig1Pos.top && y <= fig1Pos.bottom) {
+      //If it is in the area then show image and change caption to cat name (test with cow)
+      //remove hidden aspect and show again
+    cat1.classList.remove("hidden", "opacity-0");
+    cat1.src = "https://imgs.search.brave.com/cJvRDM7VhHiP1VAmi5Z5dlOkd9fl02Bkt4neYTFLlZ4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/c2hvcGlmeS5jb20v/cy9maWxlcy8xLzA1/ODIvODM0OS8xNDc4/L2ZpbGVzL2FuaW1h/bC1jYXQtcGV0LWNv/bmNlcHQtc2VyZW5n/ZXRpLW9uLTYwMG53/LTE5NDk1NDM3NDAu/d2VicD92PTE3ODc2/NDA4NDQ";
+    caption1.textContent = "Serengeti";
+    }
+}
 // If there is a click in that area then change the caption to match the cat type
