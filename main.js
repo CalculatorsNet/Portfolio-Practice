@@ -80,18 +80,19 @@ function createCircle(x,y) {
   let r = Math.floor(Math.random() * 256);
   let g = Math.floor(Math.random() * 256);
   let b = Math.floor(Math.random() * 256);
+  let size = Math.floor(Math.random() * 51) + 50;
   circle.style.position = "absolute";
   circle.style.left = "0";
   circle.style.top = "0";
-  circle.style.width = "100px";
-  circle.style.height = "100px";
+  circle.style.width = `${size}px`;
+  circle.style.height = `${size}px`;
   circle.style.borderRadius = "50%";
   circle.style.backgroundColor = `rgba(${r}, ${g}, ${b}, .5)`;
   //Prevents blocking clicks
   circle.style.pointerEvents = "none";
   circle.style.zIndex = -1;
   //move to that position with offset of half width and height to center
-circle.style.transform = `translate(${x-50}px, ${y-50}px)`;
+circle.style.transform = `translate(${x-(Math.floor(size/2))}px, ${y-Math.floor(size/2)}px)`;
   document.body.appendChild(circle);
 }
 
