@@ -164,13 +164,70 @@ function checkArea(x, y) {
     return true;
  }
 
-//   if (x >= fig1Pos.left && x <= fig1Pos.right
-//     && y >= fig1Pos.top && y <= fig1Pos.bottom) {
-//       //If it is in the area then show image and change caption to cat name (test with cow)
-//       //remove hidden aspect and show again
-//     cat1.classList.remove("hidden", "opacity-0");
-//     cat1.src = "https://imgs.search.brave.com/cJvRDM7VhHiP1VAmi5Z5dlOkd9fl02Bkt4neYTFLlZ4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/c2hvcGlmeS5jb20v/cy9maWxlcy8xLzA1/ODIvODM0OS8xNDc4/L2ZpbGVzL2FuaW1h/bC1jYXQtcGV0LWNv/bmNlcHQtc2VyZW5n/ZXRpLW9uLTYwMG53/LTE5NDk1NDM3NDAu/d2VicD92PTE3ODc2/NDA4NDQ";
-//     caption1.textContent = "Serengeti";
-//     }
-// }
-// If there is a click in that area then change the caption to match the cat type
+//Background patterns
+// Initialize
+let background = document.getElementById("background");
+//Get the functions that come with 2d
+let ctx = background.getContext("2d");
+background.width = window.innerWidth;
+background.height = window.innerHeight;
+background.style.position = "fixed";
+background.style.zIndex = "-1";
+
+function dots() {
+  let spacing = 6;
+  ctx.fillStyle = "rgba(120, 100, 80, 0.3";
+  for (var i = 0; i < window.screen.height; i+=spacing) {
+    for (var j = 0; j < window.screen.width; j+=spacing) {
+      ctx.fillRect(j, i, 1, 1);
+    }
+  }
+}
+function lines() {
+  let length = 70;
+  let spacing = 70;
+  let thickness = 2;
+  for (var x = 0; x < background.width; x += spacing) {
+    for (var y = 0; y < background.height; y += spacing) {
+      let direction = Math.floor(Math.random() * 4) + 1;
+      if (direction === 1) {
+        ctx.beginPath();
+        //start
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + length, y + length);
+        ctx.strokeStyle = "rgba(120, 100, 80, 0.3)";
+        ctx.lineWidth = thickness;
+        ctx.stroke();
+      }
+      if (direction === 2) {
+        ctx.beginPath();
+        //start
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + length, y);
+        ctx.strokeStyle = "rgba(120, 100, 80, 0.3)";
+        ctx.lineWidth = thickness;
+        ctx.stroke();
+      }
+      if (direction === 3) {
+        ctx.beginPath();
+        //start
+        ctx.moveTo(x, y);
+        ctx.lineTo(x , y+length);
+        ctx.strokeStyle = "rgba(120, 100, 80, 0.3)";
+        ctx.lineWidth = thickness;
+        ctx.stroke();
+      }
+      if (direction === 3) {
+        ctx.beginPath();
+        //start
+        ctx.moveTo(x, y);
+        ctx.lineTo(x , y);
+        ctx.strokeStyle = "rgba(120, 100, 80, 0.3)";
+        ctx.lineWidth = thickness;
+        ctx.stroke();
+      }
+    }
+  }
+}
+// dots();
+lines();
