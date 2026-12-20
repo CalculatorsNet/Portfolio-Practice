@@ -174,6 +174,8 @@ background.height = window.innerHeight;
 background.style.position = "fixed";
 background.style.zIndex = "-1";
 
+//Perlin noise initialization
+let noise = new Noise(Math.random());
 function dots() {
   let spacing = 15;
   for (var i = 0; i < window.screen.height; i+=spacing) {
