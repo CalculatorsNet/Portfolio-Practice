@@ -175,11 +175,18 @@ background.style.position = "fixed";
 background.style.zIndex = "-1";
 
 function dots() {
-  let spacing = 6;
-  ctx.fillStyle = "rgba(120, 100, 80, 0.3";
+  let spacing = 15;
   for (var i = 0; i < window.screen.height; i+=spacing) {
-    for (var j = 0; j < window.screen.width; j+=spacing) {
-      ctx.fillRect(j, i, 1, 1);
+    for (var j = 0; j < window.screen.width; j += spacing) {
+      let size = Math.random() * 4 + 1;
+      let opacity;
+      if (size > 1) {
+        opacity = 1;
+      } else {
+        opacity = size;
+      }
+      ctx.fillStyle = "rgba(120, 100, 80, 0.3";
+      ctx.fillRect(j, i, size, size);
     }
   }
 }
@@ -229,5 +236,5 @@ function lines() {
     }
   }
 }
-// dots();
-lines();
+dots();
+// lines();
