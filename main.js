@@ -240,31 +240,22 @@ function lines() {
 }
 
 function squares() {
-  let spacing = 50;
+  let spacing = 30;
+  //filter function allows blur on shpaes
+    ctx.filter = "blur(12px)";
   for (let x = 0; x < background.width; x += spacing) {
     for (let y = 0; y < background.height; y += spacing) {
-      let r = Math.floor(Math.random() * 256);
-      let g = Math.floor(Math.random() * 256);
-      let b = Math.floor(Math.random() * 256);
+      let r = Math.floor(Math.random() * 156) + 100;
+      // let g = Math.floor(Math.random() * 256);
+      // let b = Math.floor(Math.random() * 256);
       let width = Math.floor(Math.random() * 101) + 50;
       let height = Math.floor(Math.random() * 101) + 50;
-      ctx.fillStyle = `rgba(${r}, ${g}, ${b}, .5)`;
+      ctx.fillStyle = `rgba(${r}, 100, 100, .5)`;
       ctx.fillRect(x, y, width, height);
     }
   }
 
-  //create overlay so that shapes are blurred and appear to be blended like paint
-  let overlay = document.createElement("overlay");
-  overlay.style.position = "absolute";
-  overlay.style.left = "0px";
-  overlay.style.top = "0px";
-  overlay.style.right = "0px";
-  overlay.style.bottom = "0px";
-  overlay.style.background = "rgba(200, 200, 200, .5";
-  overlay.style.backdropFilter = "blur(6px)";
-  overlay.zIndex = "-1";
 
-  document.body.append(overlay);
 }
 //dots();
 //lines();
