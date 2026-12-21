@@ -226,7 +226,7 @@ function lines() {
         ctx.lineWidth = thickness;
         ctx.stroke();
       }
-      if (direction === 3) {
+      if (direction === 4) {
         ctx.beginPath();
         //start
         ctx.moveTo(x, y);
@@ -268,5 +268,5 @@ function squares() {
 
 }
 //dots();
-//lines();
-squares();
+lines();
+//squares();
