@@ -241,15 +241,25 @@ function lines() {
 
 function squares() {
   let spacing = 30;
+  let scale = 0.005;
   //filter function allows blur on shpaes
-    ctx.filter = "blur(12px)";
-  for (let x = 0; x < background.width; x += spacing) {
-    for (let y = 0; y < background.height; y += spacing) {
-      let r = Math.floor(Math.random() * 156) + 100;
-      // let g = Math.floor(Math.random() * 256);
-      // let b = Math.floor(Math.random() * 256);
-      let width = Math.floor(Math.random() * 101) + 50;
-      let height = Math.floor(Math.random() * 101) + 50;
+  ctx.filter = "blur(15px)";
+  //start at negative values and add spacing to width to remove the faded white borders
+  for (let x = -spacing; x < background.width + spacing; x += spacing) {
+    for (let y = -spacing; y < background.height; y += spacing) {
+      // let r = Math.floor(Math.random() * 156) + 100;
+      // // let g = Math.floor(Math.random() * 256);
+      // // let b = Math.floor(Math.random() * 256);
+      // let width = Math.floor(Math.random() * 101) + 100;
+      // let height = Math.floor(Math.random() * 101) + 100;
+      //Normalize so that noise functions as a random() from 0 to 1 instead of -1 to 1
+      let normalizedR = (noise.perlin2(x * scale, y * scale) + 1) * 0.5;
+      let normalizedWidth = (noise.perlin2(x * scale + 100, y * scale + 100) + 1) * 0.5;
+      let normalizedHeight = (noise.perlin2(x * scale + 200, y * scale + 200) + 1) * 0.5;
+      let r = Math.floor(normalizedR * 156) + 100;
+      let width = Math.floor(normalizedWidth * 101) + 100;
+      let height = Math.floor(normalizedHeight * 101) + 100;
+
       ctx.fillStyle = `rgba(${r}, 100, 100, .5)`;
       ctx.fillRect(x, y, width, height);
     }
