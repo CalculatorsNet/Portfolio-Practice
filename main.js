@@ -273,7 +273,7 @@ function gradient(color) {
       if (color === red) {
         //higher concentration of red
         let r = Math.floor(normalizedR * 156) + 100;
-        ctx.fillStyle = `rgba(${r}, 100, 100, .5)`;
+        ctx.fillStyle = `rgba(${r}, 50, 100, .5)`;
       } else if (color === green) {
         //more green; increasing the multiplier makes the greens more vibrant
         let g = Math.floor(normalizedG * 131) + 100;
@@ -281,8 +281,13 @@ function gradient(color) {
       } else if (color === blue) {
         //color picker inspo:rgb(120, 193, 255)
         let g = Math.floor(normalizedG * 100) + 150;
-        let r = Math.floor(normalizedR * 10) + 100;
         ctx.fillStyle = `rgba(80, ${g}, 255, .9)`;
+      } else if (color === cream) {
+        //rgb inspo: rgb(255, 248, 232); g value changes
+        let g = Math.floor(normalizedG * 24) + 232;
+        let b = Math.floor(normalizedB * 30) + 220
+        ctx.fillStyle = `rgba(255, ${g}, ${b}, .3)`;
+
       }
 
       let width = Math.floor(normalizedWidth * 101) + 100;
@@ -296,4 +301,4 @@ function gradient(color) {
 }
 //dots();
 //lines();
-gradient(green);
+gradient(cream);
