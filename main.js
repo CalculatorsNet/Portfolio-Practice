@@ -1,12 +1,22 @@
-//Buttons
+//Solid
 const oceanButton = document.getElementById("ocean");
 const lavenderButton = document.getElementById("lavender");
 const earthButton = document.getElementById("earth");
 const windButton = document.getElementById("wind");
 const sunsetbutton = document.getElementById("sunset");
 const bananaButton = document.getElementById("bananas");
+
+//Gradients
+const redButton = document.getElementById("red");
+const blueButton = document.getElementById("blue");
+const greenButton = document.getElementById("green");
+const creamButton = document.getElementById("cream");
+
+//Effects
+const dotsButton = document.getElementById("dots");
+const linesButton = document.getElementById("lines");
 //All theme button
-const themes = [oceanButton, lavenderButton, earthButton, windButton, sunsetbutton, bananaButton];
+const themes = [oceanButton, lavenderButton, earthButton, windButton, sunsetbutton, bananaButton, redButton, blueButton, greenButton, creamButton, dotsButton, linesButton];
 
 function setTheme(theme) {
   const background = document.body;
@@ -22,11 +32,12 @@ function setTheme(theme) {
     background.style.backgroundColor = "rgb(224, 242, 254) ";
   } else if (theme === "bananas") {
     background.style.backgroundColor = "#fcf9f3";
+  } else if (theme === "red") {
+
   }
 }
 themes.forEach((theme) => {
   theme.addEventListener("click", (e) => {
-    console.log(theme.id);
     setTheme(theme.id);
   });
 });
@@ -239,7 +250,7 @@ function lines() {
   }
 }
 
-function squares() {
+function gradient(color) {
   let spacing = 30;
   let scale = 0.005;
   //filter function allows blur on shpaes
@@ -254,13 +265,24 @@ function squares() {
       // let height = Math.floor(Math.random() * 101) + 100;
       //Normalize so that noise functions as a random() from 0 to 1 instead of -1 to 1
       let normalizedR = (noise.perlin2(x * scale, y * scale) + 1) * 0.5;
-      let normalizedWidth = (noise.perlin2(x * scale + 100, y * scale + 100) + 1) * 0.5;
-      let normalizedHeight = (noise.perlin2(x * scale + 200, y * scale + 200) + 1) * 0.5;
-      let r = Math.floor(normalizedR * 156) + 100;
+      let normalizedG = (noise.perlin2(x * scale + 100, y * scale + 100) + 1) * 0.5;
+      let normalizedB = (noise.perlin2(x * scale + 200, y * scale + 200) + 1) * 0.5;
+      let normalizedWidth = (noise.perlin2(x * scale + 300, y * scale + 300) + 1) * 0.5;
+      let normalizedHeight = (noise.perlin2(x * scale + 400, y * scale + 400) + 1) * 0.5;
+
+      if (color === red) {
+        //higher concentration of red
+        let r = Math.floor(normalizedR * 156) + 100;
+        ctx.fillStyle = `rgba(${r}, 100, 100, .5)`;
+      } else if (color === green) {
+        //more green
+        let g = Math.floor(normalizedG * 131) + 100;
+        ctx.fillStyle = `rgba(10, ${g}, 110, .5)`;
+      }
+
       let width = Math.floor(normalizedWidth * 101) + 100;
       let height = Math.floor(normalizedHeight * 101) + 100;
 
-      ctx.fillStyle = `rgba(${r}, 100, 100, .5)`;
       ctx.fillRect(x, y, width, height);
     }
   }
@@ -269,4 +291,4 @@ function squares() {
 }
 //dots();
 //lines();
-squares();
+gradient(green);
