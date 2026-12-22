@@ -18,6 +18,7 @@ const linesButton = document.getElementById("lines");
 //All theme button
 const themes = [oceanButton, lavenderButton, earthButton, windButton, sunsetbutton, bananaButton, redButton, blueButton, greenButton, creamButton, dotsButton, linesButton];
 
+
 function setTheme(theme) {
   const background = document.body;
   if (theme === "ocean") {
@@ -250,14 +251,34 @@ function lines() {
   }
 }
 
-function gradient(color) {
+function gradient(color, button) {
   let spacing = 30;
   let scale = 0.003;
+  let w;
+  let h;
   //filter function allows blur on shpaes
   ctx.filter = "blur(15px)";
+  let realCanvas;
+  let realCtx;
+  if (button) {
+    //width and height of the buttons if gradient is for the button display
+     w = 100;
+    h = 80;
+    //must change the canvas from the background to the button
+    realCanvas = document.createElement("canvas");
+    realCtx = realCanvas.getContext("2d");
+        realCanvas.width = w;
+        realCanvas.height = h;
+  } else {
+    w = background.width;
+    h = background.height;
+    realCtx = ctx;
+  }
+  realCtx.filter = "blur(15px)";
+  let colorCode;
   //start at negative values and add spacing to width to remove the faded white borders
-  for (let x = -spacing; x < background.width + spacing; x += spacing) {
-    for (let y = -spacing; y < background.height; y += spacing) {
+  for (let x = -spacing; x < w + spacing; x += spacing) {
+    for (let y = -spacing; y < h; y += spacing) {
       // let r = Math.floor(Math.random() * 156) + 100;
       // // let g = Math.floor(Math.random() * 256);
       // // let b = Math.floor(Math.random() * 256);
@@ -269,36 +290,45 @@ function gradient(color) {
       let normalizedB = (noise.perlin2(x * scale + 200, y * scale + 200) + 1) * 0.5;
       let normalizedWidth = (noise.perlin2(x * scale + 300, y * scale + 300) + 1) * 0.5;
       let normalizedHeight = (noise.perlin2(x * scale + 400, y * scale + 400) + 1) * 0.5;
-
-      if (color === red) {
+      //color value to output for buttons specifically
+      if (color === "red") {
         //higher concentration of red
         let r = Math.floor(normalizedR * 156) + 100;
-        ctx.fillStyle = `rgba(${r}, 50, 100, .5)`;
-      } else if (color === green) {
+        realCtx.fillStyle = `rgba(${r}, 50, 100, .5)`;
+        colorCode =`rgba(${r}, 50, 100, .5)`;
+      } else if (color === "green") {
         //more green; increasing the multiplier makes the greens more vibrant
         let g = Math.floor(normalizedG * 131) + 100;
-        ctx.fillStyle = `rgba(10, ${g}, 120, .2)`;
-      } else if (color === blue) {
+        realCtx.fillStyle = `rgba(10, ${g}, 120, .2)`;
+        colorCode = `rgba(10, ${g}, 120, .2)`;
+      } else if (color === "blue") {
         //color picker inspo:rgb(120, 193, 255)
         let g = Math.floor(normalizedG * 100) + 150;
-        ctx.fillStyle = `rgba(80, ${g}, 255, .9)`;
-      } else if (color === cream) {
+        realCtx.fillStyle = `rgba(80, ${g}, 255, .9)`;
+        colorCode = `rgba(80, ${g}, 255, .9)`;
+      } else if (color === "cream") {
         //rgb inspo: rgb(255, 248, 232); g value changes
         let g = Math.floor(normalizedG * 24) + 232;
         let b = Math.floor(normalizedB * 30) + 220
-        ctx.fillStyle = `rgba(255, ${g}, ${b}, .3)`;
-
+        realCtx.fillStyle = `rgba(255, ${g}, ${b}, .3)`;
+        colorCode = `rgba(255, ${g}, ${b}, .3)`;
       }
 
       let width = Math.floor(normalizedWidth * 101) + 100;
       let height = Math.floor(normalizedHeight * 101) + 100;
 
-      ctx.fillRect(x, y, width, height);
+      realCtx.fillRect(x, y, width, height);
     }
   }
-
-
+  if (button) {
+    //converts the pixels on teh canvas into css that can be set as color for button
+    return `url(${realCanvas.toDataURL()})`;  }
 }
 //dots();
 //lines();
-gradient(cream);
+gradient("cream");
+//Fill gradient buttons with their respectibe colors
+redButton.style.background = gradient("red", true);
+greenButton.style.background = gradient("green", true);
+blueButton.style.background = gradient("blue", true);
+creamButton.style.background = gradient("cream", true);
