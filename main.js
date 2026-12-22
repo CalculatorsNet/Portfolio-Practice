@@ -18,9 +18,24 @@ const linesButton = document.getElementById("lines");
 //All theme button
 const themes = [oceanButton, lavenderButton, earthButton, windButton, sunsetbutton, bananaButton, redButton, blueButton, greenButton, creamButton, dotsButton, linesButton];
 
+//apply backgrounds for the dots and lines
+dotsButton.style.backgroundColor = "#fcf9f3";
+dotsButton.style.backgroundImage = "radial-gradient(rgba(120, 100, 80, 0.45) 1.5px, transparent 1.5px)";
+dotsButton.style.backgroundSize = "12px 12px";
 
+linesButton.style.backgroundColor = "#fcf9f3";
+linesButton.style.backgroundImage = "repeating-linear-gradient(45deg, rgba(120, 100, 80, 0.35) 0 2px, transparent 2px 12px)";
+linesButton.style.backgroundSize = "16px 16px";
+function clearCanvas() {
+  ctx.save();
+  ctx.filter = "none";
+  ctx.clearRect(0, 0, background.width, background.height);
+  ctx.restore();
+  ctx.filter = "none";
+}
 function setTheme(theme) {
   const background = document.body;
+  clearCanvas();
   if (theme === "ocean") {
     background.style.backgroundColor = "rgb(155, 190, 233)";
   } else if (theme === "sunset") {
@@ -34,7 +49,19 @@ function setTheme(theme) {
   } else if (theme === "bananas") {
     background.style.backgroundColor = "#fcf9f3";
   } else if (theme === "red") {
-
+    gradient("red");
+  } else if (theme === "green") {
+    gradient("green");
+  } else if (theme === "blue") {
+    gradient("blue");
+  } else if (theme === "cream") {
+    gradient("cream");
+  } else if (theme === "dots") {
+    background.style.backgroundColor = "";
+    dots();
+  } else if (theme === "lines") {
+    background.style.backgroundColor = "";
+    lines();
   }
 }
 themes.forEach((theme) => {
@@ -189,6 +216,7 @@ background.style.zIndex = "-1";
 //Perlin noise initialization
 let noise = new Noise(Math.random());
 function dots() {
+  clearCanvas();
   let spacing = 25;
   for (var i = 0; i < window.screen.height; i+=spacing) {
     for (var j = 0; j < window.screen.width; j += spacing) {
@@ -199,12 +227,13 @@ function dots() {
       } else {
         opacity = size;
       }
-      ctx.fillStyle = "rgba(120, 100, 80, 0.3";
+      ctx.fillStyle = "rgba(120, 100, 80, 0.3) ";
       ctx.fillRect(j, i, size, size);
     }
   }
 }
 function lines() {
+  clearCanvas();
   let length = 70;
   let spacing = 70;
   let thickness = 2;
@@ -311,7 +340,7 @@ function gradient(color, button) {
         let g = Math.floor(normalizedG * 24) + 232;
         let b = Math.floor(normalizedB * 30) + 220
         realCtx.fillStyle = `rgba(255, ${g}, ${b}, .3)`;
-        colorCode = `rgba(255, ${g}, ${b}, .3)`;
+        colorCode = `rgba(255, ${g}, ${b}, .8)`;
       }
 
       let width = Math.floor(normalizedWidth * 101) + 100;
