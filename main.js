@@ -268,5 +268,5 @@ function squares() {
 
 }
 //dots();
-lines();
-//squares();
+//lines();
+squares();
