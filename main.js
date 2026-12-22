@@ -252,7 +252,7 @@ function lines() {
 
 function gradient(color) {
   let spacing = 30;
-  let scale = 0.005;
+  let scale = 0.003;
   //filter function allows blur on shpaes
   ctx.filter = "blur(15px)";
   //start at negative values and add spacing to width to remove the faded white borders
@@ -275,9 +275,14 @@ function gradient(color) {
         let r = Math.floor(normalizedR * 156) + 100;
         ctx.fillStyle = `rgba(${r}, 100, 100, .5)`;
       } else if (color === green) {
-        //more green
+        //more green; increasing the multiplier makes the greens more vibrant
         let g = Math.floor(normalizedG * 131) + 100;
-        ctx.fillStyle = `rgba(10, ${g}, 110, .5)`;
+        ctx.fillStyle = `rgba(10, ${g}, 120, .2)`;
+      } else if (color === blue) {
+        //color picker inspo:rgb(120, 193, 255)
+        let g = Math.floor(normalizedG * 100) + 150;
+        let r = Math.floor(normalizedR * 10) + 100;
+        ctx.fillStyle = `rgba(80, ${g}, 255, .9)`;
       }
 
       let width = Math.floor(normalizedWidth * 101) + 100;
