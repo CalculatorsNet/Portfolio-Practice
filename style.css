@@ -1,5 +1,5 @@
 body {
-    overflow: hidden;
+    overflow-x: hidden;
     background: #fcf9f3;
 }
 .tab {
@@ -9,10 +9,7 @@ body {
     margin-left: 500px;
 }
 
-#footer {
-    width: window;
-    height: fit-content;
-}
+
 .color-table {
     position: fixed;
     top: 16px;

@@ -49,16 +49,12 @@ function setTheme(theme) {
   } else if (theme === "bananas") {
     background.style.backgroundColor = "#fcf9f3";
   } else if (theme === "red") {
-    background.style.backgroundColor = "";
-    gradient("red");
+        gradient("red");
   } else if (theme === "green") {
-    background.style.backgroundColor = "";
     gradient("green");
   } else if (theme === "blue") {
-    background.style.backgroundColor = "";
     gradient("blue");
   } else if (theme === "cream") {
-    background.style.backgroundColor = "";
     gradient("cream");
   } else if (theme === "dots") {
     background.style.backgroundColor = "";
