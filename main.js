@@ -49,12 +49,16 @@ function setTheme(theme) {
   } else if (theme === "bananas") {
     background.style.backgroundColor = "#fcf9f3";
   } else if (theme === "red") {
+    background.style.backgroundColor = "";
     gradient("red");
   } else if (theme === "green") {
+    background.style.backgroundColor = "";
     gradient("green");
   } else if (theme === "blue") {
+    background.style.backgroundColor = "";
     gradient("blue");
   } else if (theme === "cream") {
+    background.style.backgroundColor = "";
     gradient("cream");
   } else if (theme === "dots") {
     background.style.backgroundColor = "";
@@ -220,9 +224,10 @@ background.style.position = "fixed";
 background.style.zIndex = "-1";
 
 //Perlin noise initialization
-let noise = new Noise(Math.random());
+let noise;
 function dots() {
   clearCanvas();
+  noise = new Noise(Math.random());
   let spacing = 25;
   for (var i = 0; i < window.screen.height; i+=spacing) {
     for (var j = 0; j < window.screen.width; j += spacing) {
@@ -240,6 +245,7 @@ function dots() {
 }
 function lines() {
   clearCanvas();
+  noise = new Noise(Math.random());
   let length = 70;
   let spacing = 70;
   let thickness = 2;
@@ -287,6 +293,8 @@ function lines() {
 }
 
 function gradient(color, button) {
+  clearCanvas();
+  noise = new Noise(Math.random());
   let spacing = 30;
   let scale = 0.003;
   let w;

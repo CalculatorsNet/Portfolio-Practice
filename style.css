@@ -8,6 +8,11 @@ body {
 .title{
     margin-left: 500px;
 }
+
+#footer {
+    width: window;
+    height: fit-content;
+}
 .color-table {
     position: fixed;
     top: 16px;
