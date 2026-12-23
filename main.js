@@ -81,7 +81,7 @@ function paletteDisplay(visible) {
     //When clicked and it was visible before must hide the color table and enlarge opener
     paletteOpen = false;
     style = "none";
-    paletteOpener.textContent = "Palette";
+    paletteOpener.textContent = "Styles";
     paletteOpener.style.backgroundColor = "lightskyblue";
     paletteOpener.style.width = "140px";
     paletteOpener.style.height = "70px";
@@ -104,7 +104,6 @@ paletteOpener.addEventListener("click", (e) => {
   paletteDisplay(paletteOpen);
 });
 
-let funButton = document.getElementById("fun");
 
 document.body.addEventListener("click", (e) => {
      //Ok to get just the x and y position of mouse
@@ -177,7 +176,7 @@ function checkArea(x, y) {
   //check if click was in the area of first cat
   // Since getBoundingClientRect gets position at top left corner must add width and height ot get total area and must convert using parseInt to Base 10
   // Change: since inline no need for parseInt can just use left and right
-    for (var i = 0; i < 5; i++) {
+    for (var i = 0; i < figures.length; i++) {
       //If it is in the area then show image and change caption to cat name (test with cow)
       //       //remove hidden aspect and show again
       if (x >= figures[i].left && x <= figures[i].right
@@ -200,6 +199,13 @@ function checkArea(x, y) {
       return false;
     }
 
+  let footerPos = document.getElementById("footer").getBoundingClientRect();
+  //far left; far right; lower than top
+  if (x <= footerPos.left || x >= footerPos.right || y >= footerPos.top) {
+    console.log(x, y);
+
+    return false;
+  }
     return true;
  }
 
