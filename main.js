@@ -431,20 +431,19 @@ function special(a = 0, b = 0) {
       let diffx = Math.abs(x - a);
       let diffy = Math.abs(y - b);
       if (diffx <= 35 && diffy <= 35) {
-        ctx.fillStyle = `rgba(${20 * diffx}, 100, 30, 0.3)`;
-        //Max size will be 50 if the square is at the exact x and y and differences are average of x and y subtracted from 50 so that even smallest will be 5 larger than normalizedB
-        size = 70 - (0.5 * ((diffx * 5) + (diffy * 5)));
+        ctx.fillStyle = `rgba(${Math.min(255, 20 * diffx)}, 100, 30, 0.3)`;
+        //Keep size at least 20 so it never becomes negative near the 35px edge
+        size = Math.max(20, 70 - (0.5 * ((diffx * 5) + (diffy * 5))));
       } else {
         ctx.fillStyle = `rgba(20 ,100, 80, 0.3) `;
         size = 20;
       }
       //offset so that they are centered
       let offset = size / 2;
-      ctx.fillRect(x - offset, y - offset, size ,  size);
+      ctx.fillRect(x - offset, y - offset, 20 ,  20);
     }
   }
 }
-
 document.body.addEventListener("mousemove", (e) => {
   if (currentTheme === "special") {
     special(e.clientX, e.clientY);
