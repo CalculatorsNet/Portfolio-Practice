@@ -34,9 +34,12 @@ function clearCanvas() {
   ctx.restore();
   ctx.filter = "none";
 }
+//store current theme
+let currentTheme;
 function setTheme(theme) {
   const background = document.body;
   clearCanvas();
+  currentTheme = theme;
   if (theme === "ocean") {
     background.style.backgroundColor = "rgb(155, 190, 233)";
   } else if (theme === "sunset") {
@@ -63,6 +66,9 @@ function setTheme(theme) {
   } else if (theme === "lines") {
     background.style.backgroundColor = "";
     lines();
+  } else if (theme === "special") {
+    background.style.backgroundColor = "";
+    special();
   }
 }
 themes.forEach((theme) => {
@@ -365,12 +371,38 @@ function gradient(color, button) {
     return `url(${realCanvas.toDataURL()})`;  }
 }
 
-//new perlin noise line patterns
+//When mouse moves the color changes
+function special(a,b) {
+  clearCanvas();
+  noise = new Noise(Math.random());
+  let spacing;
+  let size;
+  //Should create the squasres and increase the size of the squares at that positon as well as the color
+  for (var x = 0; x < background.width; x += spacing) {
+    for (var y = 0; y < background.height; y += spacing) {
+      //check difference in x and y and if they are within 50 then change color and size
+      let diffx = Math.abs(x - a);
+      let diffy = Math.abs(y - b);
+      if (diffx <= 5 && diffy <= 5) {
+        ctx.fillStyle = `rgba(${20 * diffx}, 100, 30, 0.3)`;
 
+      } else {
+        ctx.fillStyle = `rgba(20 ,100, 80, 0.3) `;
+        size = 20;
+        spacing = 40;
+      }
+      ctx.fillRect(x, y, size, size);
+    }
+  }
+}
+
+document.body.addEventListener("mousemove", (e) => {
+  if (currentTheme === "special") {
+    special(e.clientX, e.clientY);
+  }
+});
 //dots();
 //lines();
-clearCanvas();
-gradient("cream");
 //Fill gradient buttons with their respectibe colors
 redButton.style.background = gradient("red", true);
 greenButton.style.background = gradient("green", true);
