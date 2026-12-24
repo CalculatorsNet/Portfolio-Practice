@@ -15,8 +15,9 @@ const creamButton = document.getElementById("cream");
 //Effects
 const dotsButton = document.getElementById("dots");
 const linesButton = document.getElementById("lines");
+const specialButton = document.getElementById("special");
 //All theme button
-const themes = [oceanButton, lavenderButton, earthButton, windButton, sunsetbutton, bananaButton, redButton, blueButton, greenButton, creamButton, dotsButton, linesButton];
+const themes = [oceanButton, lavenderButton, earthButton, windButton, sunsetbutton, bananaButton, redButton, blueButton, greenButton, creamButton, dotsButton, linesButton, specialButton];
 
 //apply backgrounds for the dots and lines
 dotsButton.style.backgroundColor = "#fcf9f3";
@@ -363,8 +364,12 @@ function gradient(color, button) {
     //converts the pixels on teh canvas into css that can be set as color for button
     return `url(${realCanvas.toDataURL()})`;  }
 }
+
+//new perlin noise line patterns
+
 //dots();
 //lines();
+clearCanvas();
 gradient("cream");
 //Fill gradient buttons with their respectibe colors
 redButton.style.background = gradient("red", true);
