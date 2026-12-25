@@ -422,7 +422,7 @@ function createFlake(x, y) {
     x: x,
     y: y,
     //different speeds for maximum appeal; changes every second
-    speed: Math.random() * 3 + 1,
+    speed: (Math.random() * 10 + 1)/size + 1,
   })
 }
 
@@ -430,7 +430,7 @@ function updateFlakes() {
     //limit to how far it can be so either the height of window or the scroll height in case you scrolled a lot
   const bottomLimit = Math.max(window.innerHeight, document.body.scrollHeight);
   noise = new Noise(Math.random());
-  let scale = 0.003;
+  let scale = 0.005;
 
   flakes.forEach(flake => {
     let normalizedX = (noise.perlin2(flake.x * scale, flake.y * scale))
@@ -449,6 +449,9 @@ function updateFlakes() {
 
 //Allow for flakes to start falling when created
 requestAnimationFrame(updateFlakes);
+
+//Bouncy balls
+
 //Click Events
 let paintButton = document.getElementById("paint");
 let snowFlakeButton = document.getElementById("snowflake");
