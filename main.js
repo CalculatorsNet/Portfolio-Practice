@@ -113,28 +113,6 @@ paletteOpener.addEventListener("click", (e) => {
 
 
 
-function createCircle(x,y) {
-  let circle = document.createElement("div");
-  let r = Math.floor(Math.random() * 256);
-  let g = Math.floor(Math.random() * 256);
-  let b = Math.floor(Math.random() * 256);
-  let size = Math.floor(Math.random() * 51) + 50;
-  circle.style.position = "absolute";
-  circle.style.left = "0";
-  circle.style.top = "0";
-  circle.style.width = `${size}px`;
-  circle.style.height = `${size}px`;
-  circle.style.borderRadius = "50%";
-  circle.style.backgroundColor = `rgba(${r}, ${g}, ${b}, .5)`;
-  //Prevents blocking clicks
-  circle.style.pointerEvents = "none";
-  circle.style.zIndex = -1;
-  //move to that position with offset of half width and height to center
-circle.style.transform = `translate(${x-(Math.floor(size/2))}px, ${y-Math.floor(size/2)}px)`;
-  document.body.appendChild(circle);
-}
-
-
 //Change the gallery textContent
 let cat1 = document.getElementById("cat1");
 let cat2 = document.getElementById("cat2");
@@ -445,6 +423,47 @@ redButton.style.background = gradient("red", true);
 greenButton.style.background = gradient("green", true);
 blueButton.style.background = gradient("blue", true);
 creamButton.style.background = gradient("cream", true);
+
+//Click Effect functions
+function createCircle(x,y) {
+  let circle = document.createElement("div");
+  let r = Math.floor(Math.random() * 256);
+  let g = Math.floor(Math.random() * 256);
+  let b = Math.floor(Math.random() * 256);
+  let size = Math.floor(Math.random() * 51) + 50;
+  circle.style.position = "absolute";
+  circle.style.left = "0";
+  circle.style.top = "0";
+  circle.style.width = `${size}px`;
+  circle.style.height = `${size}px`;
+  circle.style.borderRadius = "50%";
+  circle.style.backgroundColor = `rgba(${r}, ${g}, ${b}, .5)`;
+  //Prevents blocking clicks
+  circle.style.pointerEvents = "none";
+  circle.style.zIndex = -1;
+  //move to that position with offset of half width and height to center
+circle.style.transform = `translate(${x-(Math.floor(size/2))}px, ${y-Math.floor(size/2)}px)`;
+  document.body.appendChild(circle);
+}
+
+function createFlake(x, y) {
+  let flake = document.createElement("div");
+  let size = Math.floor(Math.random() * 16) + 5;
+  //Has to be a minimum of .1 for visibility
+  let opacity = Math.max(Math.random(), .1);
+  flake.style.position = "absolute";
+  flake.style.left = "0";
+  flake.style.top = "0";
+  flake.style.width = `${size}px`;
+  flake.style.height = `${size}px`;
+  flake.style.borderRadius = "50%";
+  flake.style.backgroundColor = `rgba(255, 255, 255, ${opacity}`;
+  flake.style.pointerEvents = "none";
+  flake.style.zIndex = -1;
+  flake.style.transform = `translate(${x-(Math.floor(size/2))}px, ${y-Math.floor(size/2)}px)`;
+  document.body.appendChild(flake);
+}
+
 
 //Click Events
 let paintButton = document.getElementById("paint");
