@@ -350,53 +350,6 @@ function special(a = 0, b = 0) {
       //check difference in x and y and if they are within 50 then change color and size
       let diffx = Math.abs(x - a);
       let diffy = Math.abs(y - b);
-      if (diffx <= 25 && diffy <= 25) {
-        ctx.fillStyle = `rgba(${20 * diffx}, 100, 30, 0.3)`;
-        //Max size will be 50 if the square is at the exact x and y and differences are average of x and y subtracted from 50 so that even smallest will be 5 larger than normalizedB
-        size = 50 - (0.5 * ((diffx * 5) + (diffy * 5)));
-      } else {
-        ctx.fillStyle = `rgba(20 ,100, 80, 0.3) `;
-        size = 20;
-      }
-      ctx.fillRect(x, y, size, size);
-    }
-  }
-}//When mouse moves the color changes
-function special(a = 0, b = 0) {
-  clearCanvas();
-  noise = new Noise(Math.random());
-  let spacing = 40;
-  let size = 20;
-  //Should create the squasres and increase the size of the squares at that positon as well as the color
-  for (var x = 0; x < background.width; x += spacing) {
-    for (var y = 0; y < background.height; y += spacing) {
-      //check difference in x and y and if they are within 50 then change color and size
-      let diffx = Math.abs(x - a);
-      let diffy = Math.abs(y - b);
-      if (diffx <= 25 && diffy <= 25) {
-        ctx.fillStyle = `rgba(${20 * diffx}, 100, 30, 0.3)`;
-        //Max size will be 50 if the square is at the exact x and y and differences are average of x and y subtracted from 50 so that even smallest will be 5 larger than normalizedB
-        size = 50 - (0.5 * ((diffx * 5) + (diffy * 5)));
-      } else {
-        ctx.fillStyle = `rgba(20 ,100, 80, 0.3) `;
-        size = 20;
-      }
-      ctx.fillRect(x, y, size, size);
-    }
-  }
-}
-//When mouse moves the color changes
-function special(a = 0, b = 0) {
-  clearCanvas();
-  noise = new Noise(Math.random());
-  let spacing = 40;
-  let size = 20;
-  //Should create the squasres and increase the size of the squares at that positon as well as the color
-  for (var x = 0; x < background.width; x += spacing) {
-    for (var y = 0; y < background.height; y += spacing) {
-      //check difference in x and y and if they are within 50 then change color and size
-      let diffx = Math.abs(x - a);
-      let diffy = Math.abs(y - b);
       if (diffx <= 35 && diffy <= 35) {
         ctx.fillStyle = `rgba(${Math.min(255, 20 * diffx)}, 100, 30, 0.3)`;
         //Keep size at least 20 so it never becomes negative near the 35px edge
@@ -476,9 +429,13 @@ function createFlake(x, y) {
 function updateFlakes() {
     //limit to how far it can be so either the height of window or the scroll height in case you scrolled a lot
   const bottomLimit = Math.max(window.innerHeight, document.body.scrollHeight);
+  noise = new Noise(Math.random());
+  let scale = 0.003;
+
   flakes.forEach(flake => {
+    let normalizedX = (noise.perlin2(flake.x * scale, flake.y * scale))
     flake.y += flake.speed;
-    flake.x += (Math.random()*3+1) - (Math.random()*2 +1);
+    flake.x += (normalizedX*3+1) - (normalizedX*2 +1);
     //remove flake if it is past the limit
     if (flake.y >= bottomLimit) {
       flake.element.remove();
