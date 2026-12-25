@@ -455,7 +455,7 @@ requestAnimationFrame(updateFlakes);
 //Click Events
 let paintButton = document.getElementById("paint");
 let snowFlakeButton = document.getElementById("snowflake");
-
+let bouncyButton = document.getElementById("bouncy");
 let clickEffectButtons = [paintButton, snowFlakeButton];
 
 let currentEffect = "paint";
