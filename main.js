@@ -425,10 +425,11 @@ function createFlake(x, y) {
     speed: (Math.random() * 10 + 1)/size + 1,
   })
 }
+let footerHeight = document.getElementById("footer").offsetHeight;
 
 function updateFlakes() {
     //limit to how far it can be so either the height of window or the scroll height in case you scrolled a lot
-  const bottomLimit = Math.max(window.innerHeight, document.body.scrollHeight);
+    const bottomLimit = Math.max(window.innerHeight, document.body.scrollHeight - footerHeight);
   noise = new Noise(Math.random());
   let scale = 0.005;
 
@@ -450,8 +451,49 @@ function updateFlakes() {
 //Allow for flakes to start falling when created
 requestAnimationFrame(updateFlakes);
 
-//Bouncy balls
+let balls = [];
+function createBouncyBall(x, y) {
+  let ball = document.createElement("div");
+  let size = Math.floor(Math.random() * 31) + 10;
+  noise = new Noise(Math.random());
+  let scale = .005;
+  //Initialize noise so that it is between 0 and 1
+  let nR = (noise.perlin2(x * scale, y * scale) + 1) * 0.5;
+  let nG = (noise.perlin2(x * scale + 100, y * scale + 100) + 1) * .5;
+  let nB = (noise.perlin2(x * scale + 200, y * scale + 200) + 1) * .5;
 
+  let r = Math.floor(nR * 255) + 1;
+  let g = Math.floor(nG * 255) + 1;
+  let b = Math.floor(nB * 255) + 1;
+
+  ball.style.position = "absolute";
+  ball.style.left = "0";
+  ball.style.top = "0";
+  ball.style.width = `${size}px`;
+  ball.style.height = `${size}px`;
+  ball.style.borderRadius = "50%";
+  ball.style.backgroundColor = `rgba(${r}, ${g}, ${b}, .5)`;
+  ball.style.pointerEvents = "none";
+  ball.style.zIndex = -1;
+  ball.style.transform = `translate(${x - (Math.floor(size / 2))}px, ${y - Math.floor(size / 2)}px)`;
+  document.body.append(ball);
+  balls.push({
+    x: x,
+    y: y,
+    speed: Math.random() * 3 + 1,
+  })
+}
+
+
+function updateBalls() {
+  //top of footer basically
+  const bottom = Math.max(window.innerHeight, document.body.scrollHeight - footerHeight);
+
+  balls.forEach(ball => {
+    ball.y += ball.speed;
+    ball.x += 0;
+  });
+}
 //Click Events
 let paintButton = document.getElementById("paint");
 let snowFlakeButton = document.getElementById("snowflake");
