@@ -509,13 +509,10 @@ clickEffectButtons.forEach(effectButton => {
 
 //testing random snowflake background
 // theoreticlaly a new snowflake every second
-while (true) {
-  setTimeout(function () {
-    let x = Math.floor(Math.random() * window.innerWidth);
-    createFlake(x, 0);
-  }, 1000)
-}
-
+setInterval(function () {
+  let x = Math.floor(Math.random() * window.innerWidth);
+  createFlake(x, 0);
+}, 500);
 //Handles clicks
 document.body.addEventListener("click", (e) => {
      //Ok to get just the x and y position of mouse
