@@ -308,8 +308,8 @@ function gradient(color, button) {
   let realCtx;
   if (button) {
     //width and height of the buttons if gradient is for the button display
-     w = 100;
-    h = 80;
+     w = 60;
+    h = 40;
     //must change the canvas from the background to the button
     realCanvas = document.createElement("canvas");
     realCtx = realCanvas.getContext("2d");
@@ -456,3 +456,6 @@ redButton.style.background = gradient("red", true);
 greenButton.style.background = gradient("green", true);
 blueButton.style.background = gradient("blue", true);
 creamButton.style.background = gradient("cream", true);
+
+//Click Events
+let paintButton = document.getElementById("paint");
