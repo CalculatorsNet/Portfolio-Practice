@@ -481,8 +481,6 @@ function updateFlakes() {
     //remove flake if it is past the limit
     if (flake.y >= bottomLimit) {
       flake.element.remove();
-      //test to see if they are actually getting removed
-      console.log("gone");
     } else {
       flake.element.style.transform = `translate(${flake.x}px, ${flake.y}px)`;
     }
