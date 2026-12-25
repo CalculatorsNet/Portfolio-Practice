@@ -457,7 +457,7 @@ function createFlake(x, y) {
   flake.style.width = `${size}px`;
   flake.style.height = `${size}px`;
   flake.style.borderRadius = "50%";
-  flake.style.backgroundColor = `rgba(255, 255, 255, ${opacity}`;
+  flake.style.backgroundColor = `rgba(255, 255, 255, ${opacity})`;
   flake.style.pointerEvents = "none";
   flake.style.zIndex = -1;
   flake.style.transform = `translate(${x-(Math.floor(size/2))}px, ${y-Math.floor(size/2)}px)`;
@@ -474,13 +474,15 @@ function createFlake(x, y) {
 }
 
 function updateFlakes() {
-    //limit to how far it can be
-  const bottomLimit = window.innerHeight;
-  flakes.foreEach(flake => {
+    //limit to how far it can be so either the height of window or the scroll height in case you scrolled a lot
+  const bottomLimit = Math.max(window.innerHeight, document.body.scrollHeight);
+  flakes.forEach(flake => {
     flake.y += flake.speed;
     //remove flake if it is past the limit
     if (flake.y >= bottomLimit) {
       flake.element.remove();
+      //test to see if they are actually getting removed
+      console.log("gone");
     } else {
       flake.element.style.transform = `translate(${flake.x}px, ${flake.y}px)`;
     }
