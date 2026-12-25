@@ -456,7 +456,8 @@ requestAnimationFrame(updateFlakes);
 let paintButton = document.getElementById("paint");
 let snowFlakeButton = document.getElementById("snowflake");
 let bouncyButton = document.getElementById("bouncy");
-let clickEffectButtons = [paintButton, snowFlakeButton];
+
+let clickEffectButtons = [paintButton, snowFlakeButton, bouncyButton];
 
 let currentEffect = "paint";
 
@@ -468,8 +469,7 @@ clickEffectButtons.forEach(effectButton => {
 });
 
 
-//testing random snowflake background
-// theoreticlaly a new snowflake every second
+//random snowflake every .5 second
 setInterval(function () {
   let x = Math.floor(Math.random() * window.innerWidth);
   createFlake(x, 0);
@@ -482,10 +482,10 @@ document.body.addEventListener("click", (e) => {
   if (makeEffect) {
     if (currentEffect === "paint") {
       //Adds page position as parameter instead of clinetX and clientY which would not account for scrolling
-           createCircle(e.pageX, e.pageY);
+      createCircle(e.pageX, e.pageY);
     } else if (currentEffect === "snowflake") {
       createFlake(e.pageX, e.pageY);
-    }
-
+    } else if (currentEffect === "bouncy");
+    createBouncyBall(e.pageX, e.pageY);
   }
 });
