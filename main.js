@@ -445,7 +445,7 @@ function createCircle(x,y) {
 circle.style.transform = `translate(${x-(Math.floor(size/2))}px, ${y-Math.floor(size/2)}px)`;
   document.body.appendChild(circle);
 }
-
+let flakes = [];
 function createFlake(x, y) {
   let flake = document.createElement("div");
   let size = Math.floor(Math.random() * 16) + 5;
@@ -462,9 +462,35 @@ function createFlake(x, y) {
   flake.style.zIndex = -1;
   flake.style.transform = `translate(${x-(Math.floor(size/2))}px, ${y-Math.floor(size/2)}px)`;
   document.body.appendChild(flake);
+
+  //to store the position of flakes an dmake them fall down splatter
+  flakes.push({
+    element: flake,
+    x: x,
+    y: y,
+    //different speeds for maximum appeal; changes every second
+    speed: Math.random() * 3 + 1,
+  })
 }
 
+function updateFlakes() {
+    //limit to how far it can be
+  const bottomLimit = window.innerHeight;
+  flakes.foreEach(flake => {
+    flake.y += flake.speed;
+    //remove flake if it is past the limit
+    if (flake.y >= bottomLimit) {
+      flake.element.remove();
+    } else {
+      flake.element.style.transform = `translate(${flake.x}px, ${flake.y}px)`;
+    }
+  });
 
+  requestAnimationFrame(updateFlakes);
+}
+
+//Allow for flakes to start falling when created
+requestAnimationFrame(updateFlakes);
 //Click Events
 let paintButton = document.getElementById("paint");
 let snowFlakeButton = document.getElementById("snowflake");
