@@ -112,17 +112,6 @@ paletteOpener.addEventListener("click", (e) => {
 });
 
 
-document.body.addEventListener("click", (e) => {
-     //Ok to get just the x and y position of mouse
-  let makePaint = checkArea(e.clientX, e.clientY);
-  if (makePaint) {
-    //Adds page position as parameter instead of clinetX and clientY which would not account for scrolling
-         createCircle(e.pageX, e.pageY);
-  }
-
-
-
-});
 
 function createCircle(x,y) {
   let circle = document.createElement("div");
@@ -459,3 +448,33 @@ creamButton.style.background = gradient("cream", true);
 
 //Click Events
 let paintButton = document.getElementById("paint");
+let snowFlakeButton = document.getElementById("snowflake");
+
+let clickEffectButtons = [paintButton, snowFlakeButton];
+
+let currentEffect = "paint";
+
+clickEffectButtons.forEach(effectButton => {
+  effectButton.addEventListener("click", (e) => {
+    //set the corresponding click event
+    currentEffect = effectButton.id;
+  });
+});
+
+
+
+//Handles clicks
+document.body.addEventListener("click", (e) => {
+     //Ok to get just the x and y position of mouse
+  let makeEffect = checkArea(e.clientX, e.clientY);
+  //Only make effects if there is no major element in the way that can't be controlled (style box)
+  if (makeEffect) {
+    if (currentEffect === "paint") {
+      //Adds page position as parameter instead of clinetX and clientY which would not account for scrolling
+           createCircle(e.pageX, e.pageY);
+    } else if (currentEffect === "snowflake") {
+      createFlake(e.pageX, e.pageY);
+    }
+
+  }
+});
