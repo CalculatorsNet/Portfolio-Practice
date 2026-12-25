@@ -478,6 +478,7 @@ function updateFlakes() {
   const bottomLimit = Math.max(window.innerHeight, document.body.scrollHeight);
   flakes.forEach(flake => {
     flake.y += flake.speed;
+    flake.x += (Math.random()*3+1) - (Math.random()*2 +1);
     //remove flake if it is past the limit
     if (flake.y >= bottomLimit) {
       flake.element.remove();
