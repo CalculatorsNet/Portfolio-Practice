@@ -479,15 +479,16 @@ function updateFlakes() {
 requestAnimationFrame(updateFlakes);
 
 let balls = [];
+//Up top so that there is a consistent seed for ball colors
+let n = new Noise(Math.random());
 function createBouncyBall(x, y) {
   let ball = document.createElement("div");
   let size = Math.floor(Math.random() * 31) + 10;
-  noise = new Noise(Math.random());
   let scale = .005;
   //Initialize noise so that it is between 0 and 1
-  let nR = (noise.perlin2(x * scale, y * scale) + 1) * 0.5;
-  let nG = (noise.perlin2(x * scale + 100, y * scale + 100) + 1) * .5;
-  let nB = (noise.perlin2(x * scale + 200, y * scale + 200) + 1) * .5;
+  let nR = (n.perlin2(x * scale, y * scale) + 1) * 0.5;
+  let nG = (n.perlin2(x * scale + 100, y * scale + 100) + 1) * .5;
+  let nB = (n.perlin2(x * scale + 200, y * scale + 200) + 1) * .5;
 
   let r = Math.floor(nR * 255) + 1;
   let g = Math.floor(nG * 255) + 1;
