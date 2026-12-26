@@ -38,3 +38,11 @@ There is some information about my interests and hobbies. Since, I really like c
 #### Bouncy Balls
 - Each click produces a randomly sized and colored ball that bounces across the screen
 - Each one bounces off the sides of the website
+
+## Reason
+I built this portfolio website with the intentions of providing a little info about myself. I got a litlte carried away because I ended up spending more time adding new features and styles than actually providing info.
+
+## Want to visit?
+Here is the [link](https://calculatorsnet.github.io/Portfolio-Practice/)
+
+# See you later
