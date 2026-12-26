@@ -504,12 +504,18 @@ function createBouncyBall(x, y) {
   ball.style.zIndex = -1;
   ball.style.transform = `translate(${x - (Math.floor(size / 2))}px, ${y - Math.floor(size / 2)}px)`;
   document.body.append(ball);
+  //get a random number
+  let velx = Math.random() * 3 + 1;
+  let vely = Math.random() * 3 + 1;
+  //make it negative occasionally
+  velx *= Math.round(Math.random()) ? 1 : -1;
+  vely *= Math.round(Math.random()) ? 1 : -1;
   balls.push({
     element: ball,
     x: x,
     y: y,
-    velx: Math.random() * 3 + 1,
-    vely: Math.random() * 3 + 1,
+    velx: velx,
+    vely: vely,
     size: size,
   })
 }
