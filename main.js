@@ -340,30 +340,54 @@ function gradient(color, button) {
 }
 
 //When mouse moves the color changes
-function special(a = 0, b = 0) {
+// Must initialize a and b (x and y)
+function special(a = 0, b = 0, button) {
   clearCanvas();
   noise = new Noise(Math.random());
   let spacing = 40;
   let size = 20;
+
+  let w;
+  let h;
+  let realCanvas;
+  let realCtx;
+  if (button) {
+    //width and height of the buttons if special button  for the button display
+     w = 60;
+    h = 40;
+    //must change the canvas from the background to the button
+    realCanvas = document.createElement("canvas");
+    realCtx = realCanvas.getContext("2d");
+        realCanvas.width = w;
+        realCanvas.height = h;
+  } else {
+    w = background.width;
+    h = background.height;
+    realCtx = ctx;
+  }
   //Should create the squasres and increase the size of the squares at that positon as well as the color
-  for (var x = 0; x < background.width; x += spacing) {
-    for (var y = 0; y < background.height; y += spacing) {
+  for (var x = 0; x < w; x += spacing) {
+    for (var y = 0; y < h; y += spacing) {
       //check difference in x and y and if they are within 50 then change color and size
       let diffx = Math.abs(x - a);
       let diffy = Math.abs(y - b);
       if (diffx <= 35 && diffy <= 35) {
-        ctx.fillStyle = `rgba(${Math.min(255, 20 * diffx)}, 100, 30, 0.3)`;
+        realCtx.fillStyle = `rgba(${Math.min(255, 20 * diffx)}, 100, 30, 0.3)`;
         //Keep size at least 20 so it never becomes negative near the 35px edge
         size = Math.max(20, 70 - (0.5 * ((diffx * 5) + (diffy * 5))));
       } else {
-        ctx.fillStyle = `rgba(20 ,100, 80, 0.3) `;
+        realCtx.fillStyle = `rgba(20 ,100, 80, 0.3) `;
         size = 20;
       }
       //offset so that they are centered
       let offset = size / 2;
-      ctx.fillRect(x - offset, y - offset, 20 ,  20);
+      realCtx.fillRect(x - offset, y - offset, 20 ,  20);
     }
   }
+
+  if (button) {
+    //converts the pixels on teh canvas into css that can be set as pattern for button
+    return `url(${realCanvas.toDataURL()})`;  }
 }
 document.body.addEventListener("mousemove", (e) => {
   if (currentTheme === "special") {
@@ -378,6 +402,8 @@ greenButton.style.background = gradient("green", true);
 blueButton.style.background = gradient("blue", true);
 creamButton.style.background = gradient("cream", true);
 
+//fill special button
+specialButton.style.background = special(0, 20, true);
 //Click Effect functions
 function createCircle(x,y) {
   let circle = document.createElement("div");
