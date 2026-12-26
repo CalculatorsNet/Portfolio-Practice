@@ -492,7 +492,7 @@ function updateBalls() {
   //top of footer basically
   balls.forEach(ball => {
     //divide size by 2 to get left bounadry
-    let left = ball.size / 2;
+    let left = 0;
     let right = window.innerWidth - ball.size / 2;
     let top = ball.size / 2;
     const bottom = Math.max(window.innerHeight - ball.size/2, document.body.scrollHeight - footerHeight - (ball.size/2));
@@ -552,7 +552,8 @@ document.body.addEventListener("click", (e) => {
       createCircle(e.pageX, e.pageY);
     } else if (currentEffect === "snowflake") {
       createFlake(e.pageX, e.pageY);
-    } else if (currentEffect === "bouncy");
-    createBouncyBall(e.pageX, e.pageY);
+    } else if (currentEffect === "bouncy") {
+      createBouncyBall(e.pageX, e.pageY);
+    }
   }
 });
