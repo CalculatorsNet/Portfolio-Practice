@@ -16,6 +16,7 @@ const creamButton = document.getElementById("cream");
 const dotsButton = document.getElementById("dots");
 const linesButton = document.getElementById("lines");
 const specialButton = document.getElementById("special");
+
 //All theme button
 const themes = [oceanButton, lavenderButton, earthButton, windButton, sunsetbutton, bananaButton, redButton, blueButton, greenButton, creamButton, dotsButton, linesButton, specialButton];
 
