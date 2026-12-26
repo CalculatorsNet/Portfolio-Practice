@@ -478,21 +478,46 @@ function createBouncyBall(x, y) {
   ball.style.transform = `translate(${x - (Math.floor(size / 2))}px, ${y - Math.floor(size / 2)}px)`;
   document.body.append(ball);
   balls.push({
+    element: ball,
     x: x,
     y: y,
-    speed: Math.random() * 3 + 1,
+    velx: Math.random() * 3 + 1,
+    vely: Math.random() * 3 + 1,
+    size: size,
   })
 }
 
 
 function updateBalls() {
   //top of footer basically
-  const bottom = Math.max(window.innerHeight, document.body.scrollHeight - footerHeight);
-
   balls.forEach(ball => {
-    ball.y += ball.speed;
-    ball.x += 0;
+    //divide size by 2 to get left bounadry
+    let left = ball.size / 2;
+    let right = window.innerWidth - ball.size / 2;
+    let top = ball.size / 2;
+    const bottom = Math.max(window.innerHeight - ball.size/2, document.body.scrollHeight - footerHeight - (ball.size/2));
+    if (ball.x <= left || ball.x >= right) {
+      ball.velx = -ball.velx;
+    }
+    if (ball.y <= top || ball.y >= bottom) {
+      ball.vely = -ball.vely;
+    }
+    ball.x += ball.velx;
+    ball.y += ball.vely;
+    ball.element.style.transform = `translate(${ball.x}px, ${ball.y}px)`;
   });
+
+  //move them
+  requestAnimationFrame(updateBalls);
+}
+
+requestAnimationFrame(updateBalls);
+
+//removes all ball elements
+function destroyAllBalls() {
+  balls.forEach(ball => {
+    ball.element.remove();
+  })
 }
 //Click Events
 let paintButton = document.getElementById("paint");
