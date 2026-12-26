@@ -37,7 +37,8 @@ There is some information about my interests and hobbies. Since, I really like c
 - If you really liked the snow background effect, you can create snow with every click on the webpage
 #### Bouncy Balls
 - Each click produces a randomly sized and colored ball that bounces across the screen
-- Each one bounces off the sides of the website
+- Colors use Perlin Noise so if you click across different regions of the page there will be a specific color but different shades with every click
+- If you refresh there will be a new seed and different colors 
 
 ## Reason
 I built this portfolio website with the intentions of providing a little info about myself. I got a litlte carried away because I ended up spending more time adding new features and styles than actually providing info.
