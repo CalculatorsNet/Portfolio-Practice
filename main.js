@@ -518,6 +518,8 @@ function destroyAllBalls() {
   balls.forEach(ball => {
     ball.element.remove();
   })
+
+  balls = [];
 }
 //Click Events
 let paintButton = document.getElementById("paint");
@@ -536,11 +538,7 @@ clickEffectButtons.forEach(effectButton => {
 });
 
 
-//random snowflake every .5 second
-setInterval(function () {
-  let x = Math.floor(Math.random() * window.innerWidth);
-  createFlake(x, 0);
-}, 500);
+
 //Handles clicks
 document.body.addEventListener("click", (e) => {
      //Ok to get just the x and y position of mouse
@@ -557,3 +555,19 @@ document.body.addEventListener("click", (e) => {
     }
   }
 });
+
+//Snow button toggle
+const snowToggle = document.getElementById("snow");
+let snowing = null;
+snowToggle.addEventListener("click", (e) => {
+  if (snowing) {
+    clearInterval(snowing);
+    snowing = null;
+  } else {
+    //random snowflake every .5 second
+    snowing = setInterval(function () {
+      let x = Math.floor(Math.random() * window.innerWidth);
+      createFlake(x, 0);
+    }, 500);
+  }
+})
