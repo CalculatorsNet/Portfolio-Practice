@@ -403,7 +403,11 @@ blueButton.style.background = gradient("blue", true);
 creamButton.style.background = gradient("cream", true);
 
 //fill special button
-specialButton.style.background = special(0, 20, true);
+// specialButton.style.background = special(0, 20, true);
+specialButton.style.backgroundColor = "#fcf9f3";
+specialButton.style.backgroundImage = "radial-gradient(rgba(20, 100, 80, 0.45) 5px, transparent 5px)";
+specialButton.style.backgroundSize = "12px 12px";
+
 //Click Effect functions
 function createCircle(x,y) {
   let circle = document.createElement("div");
@@ -442,6 +446,8 @@ function createFlake(x, y) {
   flake.style.zIndex = -1;
   flake.style.transform = `translate(${x-(Math.floor(size/2))}px, ${y-Math.floor(size/2)}px)`;
   document.body.appendChild(flake);
+  let speed = (Math.random() * 10 + 1) / size + 1;
+  speed *= Math.round(Math.random()) ? 1 : -1;
 
   //to store the position of flakes an dmake them fall down splatter
   flakes.push({
@@ -449,7 +455,7 @@ function createFlake(x, y) {
     x: x,
     y: y,
     //different speeds for maximum appeal; changes every second
-    speed: (Math.random() * 10 + 1)/size + 1,
+    speed: speed,
   })
 }
 let footerHeight = document.getElementById("footer").offsetHeight;
@@ -593,16 +599,20 @@ document.body.addEventListener("click", (e) => {
 
 //Snow button toggle
 const snowToggle = document.getElementById("snow");
+//set color of snowToggle initially
+snowToggle.style.backgroundColor = "rgba(250, 100, 100, 0.5";
 let snowing = null;
 snowToggle.addEventListener("click", (e) => {
   if (snowing) {
     clearInterval(snowing);
     snowing = null;
+    snowToggle.style.backgroundColor = "rgba(250, 100, 100, 0.5";
   } else {
     //random snowflake every .5 second
     snowing = setInterval(function () {
       let x = Math.floor(Math.random() * window.innerWidth);
       createFlake(x, 0);
     }, 500);
+    snowToggle.style.backgroundColor = "rgba(100, 250, 100, 0.5";
   }
 })
