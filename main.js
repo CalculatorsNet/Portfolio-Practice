@@ -534,6 +534,7 @@ clickEffectButtons.forEach(effectButton => {
   effectButton.addEventListener("click", (e) => {
     //set the corresponding click event
     currentEffect = effectButton.id;
+    destroyAllBalls();
   });
 });
 
