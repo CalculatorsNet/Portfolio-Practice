@@ -446,8 +446,6 @@ function createFlake(x, y) {
   flake.style.zIndex = -1;
   flake.style.transform = `translate(${x-(Math.floor(size/2))}px, ${y-Math.floor(size/2)}px)`;
   document.body.appendChild(flake);
-  let speed = (Math.random() * 10 + 1) / size + 1;
-  speed *= Math.round(Math.random()) ? 1 : -1;
 
   //to store the position of flakes an dmake them fall down splatter
   flakes.push({
@@ -455,7 +453,7 @@ function createFlake(x, y) {
     x: x,
     y: y,
     //different speeds for maximum appeal; changes every second
-    speed: speed,
+    speed: (Math.random() * 10 + 1) / size + 1,
   })
 }
 let footerHeight = document.getElementById("footer").offsetHeight;
