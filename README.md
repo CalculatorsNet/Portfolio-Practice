@@ -39,7 +39,7 @@ There is some information about my interests and hobbies. Since, I really like c
 - Each click produces a randomly sized and colored ball that bounces across the screen
 - Colors use Perlin Noise so if you click across different regions of the page there will be a specific color but different shades with every click
 - If you refresh there will be a new seed and different colors 
-
+- To remove all of the balls on the screen you can click on another click effect
 ## Reason
 I built this portfolio website with the intentions of providing a little info about myself. I got a litlte carried away because I ended up spending more time adding new features and styles than actually providing info.
 
