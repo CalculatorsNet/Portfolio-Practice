@@ -18,12 +18,15 @@ There is some information about my interests and hobbies. Since, I really like c
 - Current gradients use Perlin Noise to create a smoother color with the same overlapping rectangle strategy with a blurred filter to blend the colors better
 ### Background Effects
 #### Dots
+![Dots](https://github.com/CalculatorsNet/Portfolio-Practice/blob/main/Demo%20Images/landing.png)
 - This is the background pattern seen in the image above
 - Dots of different sizes are mapped across the screen 
 #### Lines
+![Lines](https://github.com/CalculatorsNet/Portfolio-Practice/blob/main/Demo%20Images/lines.png)
 - **First** pattern to be completed
 - Plots lines in different directions until they cover the screen
 #### Green Squares
+![Green Squares](https://github.com/CalculatorsNet/Portfolio-Practice/blob/main/Demo%20Images/green%20squares.png)
 - This was kind of random and I just wanted to experiment
 - There are a series of green squares like the dots effect but all are the same size
 - Squares in a certain radius from the pointer change color and are displaced slightly
