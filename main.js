@@ -417,7 +417,9 @@ function rotatingSquares() {
      }
 
       ctx.save();
+      //shifts center of rotation to the center of the square
       ctx.translate(i + size / 2, j + size / 2);
+      //spins
       ctx.rotate(angle);
       ctx.fillRect(-size / 2, -size / 2, size, size);
       ctx.restore();

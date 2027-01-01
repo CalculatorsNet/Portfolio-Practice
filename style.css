@@ -81,6 +81,15 @@ li {
   margin-top: 5rem;
 }
 
+.important_text {
+    background-color: rgba(252, 249, 243, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 6px 12px;
+      border-radius: 8px;
+      width: fit-content;
+      justify-self: center;
+}
 #lavender {
     background-color: rgb(231, 219, 255);
 }
