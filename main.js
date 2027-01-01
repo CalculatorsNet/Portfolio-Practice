@@ -403,13 +403,14 @@ document.body.addEventListener("mousemove", (e) => {
 //Rotating squares background effect
 function rotatingSquares() {
   let size = 20;
-  let spacing = 30;
+  let spacing = 40;
   let angle = performance.now() * 0.002;
-
+  let number_of_runs = 0;
   for (let i = 0; i < background.width; i += spacing) {
     for (let j = 0; j < background.height; j += spacing) {
+      number_of_runs++;
      //alternate between orange and blue
-      if (j % 2 == 0) {
+      if (number_of_runs % 2 == 0) {
         ctx.fillStyle = `rgba(255, 126, 54, 0.7)`;
       } else {
         ctx.fillStyle = `rgba(94, 200, 255, 0.7)`;
