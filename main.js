@@ -16,9 +16,10 @@ const creamButton = document.getElementById("cream");
 const dotsButton = document.getElementById("dots");
 const linesButton = document.getElementById("lines");
 const specialButton = document.getElementById("special");
+const rotatingButton = document.getElementById("rotating_squares");
 
 //All theme button
-const themes = [oceanButton, lavenderButton, earthButton, windButton, sunsetbutton, bananaButton, redButton, blueButton, greenButton, creamButton, dotsButton, linesButton, specialButton];
+const themes = [oceanButton, lavenderButton, earthButton, windButton, sunsetbutton, bananaButton, redButton, blueButton, greenButton, creamButton, dotsButton, linesButton, specialButton, rotatingButton];
 
 //apply backgrounds for the dots and lines
 dotsButton.style.backgroundColor = "#fcf9f3";
@@ -70,6 +71,9 @@ function setTheme(theme) {
   } else if (theme === "special") {
     background.style.backgroundColor = "";
     special();
+  } else if (theme === "rotating_squares") {
+    background.style.backgroundColor = "";
+    rotatingSquares();
   }
 }
 themes.forEach((theme) => {
@@ -397,7 +401,18 @@ document.body.addEventListener("mousemove", (e) => {
 
 
 //Rotating squares background effect
-const rotatingButton = document.getElementById("rotating_squares");
+
+
+function rotatingSquares() {
+  let size = 20;
+  let spacing = 30;
+  for (let i = 0; i < background.width; i+=spacing) {
+    for (let j = 0; j < background.height; j += spacing) {
+      ctx.fillStyle = "rgba(100, 40, 210)";
+      ctx.fillRect(i, j, size, size);
+    }
+  }
+}
 //dots();
 //lines();
 //Fill gradient buttons with their respectibe colors
