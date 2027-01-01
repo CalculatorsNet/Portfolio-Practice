@@ -401,18 +401,38 @@ document.body.addEventListener("mousemove", (e) => {
 
 
 //Rotating squares background effect
-
-
 function rotatingSquares() {
   let size = 20;
   let spacing = 30;
-  for (let i = 0; i < background.width; i+=spacing) {
+  let angle = performance.now() * 0.002;
+
+  for (let i = 0; i < background.width; i += spacing) {
     for (let j = 0; j < background.height; j += spacing) {
-      ctx.fillStyle = "rgba(100, 40, 210)";
-      ctx.fillRect(i, j, size, size);
+     //alternate between orange and blue
+      if (j % 2 == 0) {
+        ctx.fillStyle = `rgba(255, 126, 54, 0.7)`;
+      } else {
+        ctx.fillStyle = `rgba(94, 200, 255, 0.7)`;
+     }
+
+      ctx.save();
+      ctx.translate(i + size / 2, j + size / 2);
+      ctx.rotate(angle);
+      ctx.fillRect(-size / 2, -size / 2, size, size);
+      ctx.restore();
     }
   }
 }
+
+function rotate() {
+  if (currentTheme === "rotating_squares") {
+    ctx.clearRect(0, 0, background.width, background.height);
+    rotatingSquares();
+    requestAnimationFrame(rotate);
+  }
+}
+
+requestAnimationFrame(rotate);
 //dots();
 //lines();
 //Fill gradient buttons with their respectibe colors
