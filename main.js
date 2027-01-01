@@ -394,6 +394,10 @@ document.body.addEventListener("mousemove", (e) => {
     special(e.clientX, e.clientY);
   }
 });
+
+
+//Rotating squares background effect
+const rotatingButton = document.getElementById("rotating_squares");
 //dots();
 //lines();
 //Fill gradient buttons with their respectibe colors
