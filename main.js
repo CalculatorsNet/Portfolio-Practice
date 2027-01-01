@@ -429,8 +429,8 @@ function rotate() {
   if (currentTheme === "rotating_squares") {
     ctx.clearRect(0, 0, background.width, background.height);
     rotatingSquares();
-    requestAnimationFrame(rotate);
   }
+  requestAnimationFrame(rotate);
 }
 
 requestAnimationFrame(rotate);
